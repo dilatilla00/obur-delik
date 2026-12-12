@@ -5,7 +5,8 @@ Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, 
 **Oyna:** https://dilatilla00.github.io/obur-delik/
 
 - 16 dünya, 192 bölüm, ardından sonsuz bölümler ve her gün yeni bir günlük bölüm
-- 10 boya kadar büyüyen delik, rakip delikler, güçlendirmeler, hediye kutuları
+- 10 boya kadar büyüyen delik, rakip delikler, güçlendirmeler, hediye kutuları, çılgın mod
+- Her biri ayrı güce sahip 12 karakter
 - Telefonda parmakla, bilgisayarda fare ya da ok tuşlarıyla oynanır
 
 ## Bilgisayarında çalıştırma
