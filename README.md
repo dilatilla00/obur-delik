@@ -7,6 +7,7 @@ Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, 
 - 16 dünya, 192 bölüm, ardından sonsuz bölümler ve her gün yeni bir günlük bölüm
 - 10 boya kadar büyüyen delik, rakip delikler, güçlendirmeler, hediye kutuları, çılgın mod
 - Her biri ayrı güce sahip 12 karakter
+- Türkçe ve İngilizce (telefonun diline göre açılır, menüden değiştirilebilir)
 - Tarif modu: malzemeleri sırayla yut, 24 tarif
 - Telefonda parmakla, bilgisayarda fare ya da ok tuşlarıyla oynanır
 
