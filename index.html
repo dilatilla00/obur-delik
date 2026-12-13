@@ -83,6 +83,59 @@ h1{font-weight:800;font-size:clamp(62px,17vw,112px);line-height:.8;color:#fff;te
 @media(max-width:480px){#goals{gap:5px;flex-wrap:nowrap}.goal{font-size:19px;padding:3px 8px 3px 3px;border-radius:15px}.goal img{width:37px;height:37px}#goals.many{gap:4px}.many .goal{font-size:16px;padding:3px 6px 3px 2px}.many .goal img{width:28px;height:28px}.many .goal svg{width:18px;height:18px}#boost{gap:9px}.b{width:80px}}
 @media(max-height:560px){#head{gap:4px}.b{width:76px;padding-top:4px}h1{font-size:60px}#lv{grid-template-columns:repeat(12,minmax(0,1fr))}}
 @media (orientation:landscape) and (max-height:600px){#menu>div{width:min(980px,100%);flex-direction:row;align-items:center;gap:28px;padding:max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}#menu>div>header{flex:0 0 34%}#menu>div>div{flex:1;zoom:.72}#menu h1{font-size:clamp(40px,13vh,72px)}.card{zoom:.68}.ov{padding:10px max(16px,env(safe-area-inset-left))}}</style></head><body>
+<div id="yuk" role="status" aria-live="polite">
+ <div class="yk-in">
+  <div class="yk-sahne" aria-hidden="true">
+   <i class="yk-e y1"></i><i class="yk-e y2"></i><i class="yk-e y3"></i><i class="yk-e y4"></i><i class="yk-e y5"></i><i class="yk-e y6"></i>
+   <div class="yk-delik"><b></b><span class="yk-goz"><i></i><i></i></span></div>
+   <div class="yk-dudak"></div>
+  </div>
+  <h1 class="yk-ad">Recipe<br>Hole</h1>
+  <div class="yk-bar"><i id="ykBar"></i></div>
+  <p class="yk-yuzde"><span id="ykYaz">Yükleniyor…</span> <b id="ykN">0%</b></p>
+  <p class="yk-ipucu" id="ykIp"></p>
+ </div>
+</div>
+<style>
+#yuk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#0f8f92 0%,#0a5f68 48%,#06343b 100%);transition:opacity .55s ease,transform .55s ease;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+#yuk.bitti{opacity:0;transform:scale(1.06);pointer-events:none}
+.yk-in{width:min(360px,100%);text-align:center}
+.yk-sahne{position:relative;width:240px;height:210px;margin:0 auto}
+.yk-delik{position:absolute;left:50%;bottom:18px;width:190px;height:66px;margin-left:-95px;border-radius:50%;background:#ffc93c;box-shadow:0 10px 0 #0b3a41;animation:yk-nefes 1.6s ease-in-out infinite}
+.yk-delik b{position:absolute;inset:7px 9px;border-radius:50%;background:radial-gradient(60% 70% at 50% 60%,#0b0414 0%,#2a1250 70%,#6b3fd0 100%)}
+.yk-goz{position:absolute;left:50%;top:-30px;margin-left:-30px;display:flex;gap:10px}
+.yk-goz i{width:25px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #0b3a41;position:relative;animation:yk-kirp 4s infinite}
+.yk-goz i::after{content:"";position:absolute;width:11px;height:13px;border-radius:50%;background:#0b3a41;left:7px;top:11px;animation:yk-bak 2.4s ease-in-out infinite}
+.yk-dudak{position:absolute;left:50%;bottom:18px;width:190px;height:33px;margin-left:-95px;border-radius:0 0 95px 95px/0 0 33px 33px;border:7px solid #ffc93c;border-top:0;z-index:3;animation:yk-nefes 1.6s ease-in-out infinite}
+.yk-e{position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;z-index:2;opacity:0;animation:yk-dus 2.4s cubic-bezier(.45,0,.75,.6) infinite}
+.y1{background:radial-gradient(circle at 35% 30%,#ff8a7a,#e8432f 55%,#a8231a);--x:-58px}
+.y1::after{content:"";position:absolute;left:12px;top:-5px;width:12px;height:8px;border-radius:50% 50% 40% 40%;background:#3fae4a}
+.y2{width:26px;height:34px;margin-left:-13px;background:radial-gradient(circle at 35% 30%,#8aa35b,#4f6a2a 60%,#2d3d15);--x:46px}
+.y3{width:40px;height:40px;margin-left:-20px;background:radial-gradient(circle at 50% 50%,#ffb21a 0 30%,#fff8ea 32%,#f2e6cf 70%);--x:-10px}
+.y4{width:38px;height:30px;margin-left:-19px;background:radial-gradient(circle at 35% 30%,#fff59a,#ffd21f 55%,#d9a400);--x:62px}
+.y5{background:radial-gradient(circle at 35% 30%,#ffb3c3,#e2264d 55%,#9e1233);border-radius:45% 45% 50% 50%/40% 40% 60% 60%;--x:-36px}
+.y5::after{content:"";position:absolute;left:9px;top:-4px;width:16px;height:7px;border-radius:50%;background:#2f9a3c}
+.y6{width:44px;height:30px;margin-left:-22px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#e6b06a,#b9762e 60%,#7d4a17);--x:24px}
+.y1{animation-delay:0s}.y2{animation-delay:.4s}.y3{animation-delay:.8s}.y4{animation-delay:1.2s}.y5{animation-delay:1.6s}.y6{animation-delay:2s}
+@keyframes yk-dus{0%{opacity:0;transform:translate(var(--x),-10px) rotate(0) scale(1)}10%{opacity:1}62%{opacity:1;transform:translate(calc(var(--x)*.15),150px) rotate(200deg) scale(.9)}78%{opacity:1;transform:translate(0,168px) rotate(260deg) scale(.35)}84%,100%{opacity:0;transform:translate(0,172px) rotate(280deg) scale(.1)}}
+@keyframes yk-nefes{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes yk-kirp{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes yk-bak{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(3px,2px)}}
+.yk-ad{margin:18px 0 0;font-size:clamp(56px,16vw,84px)}
+.yk-bar{height:16px;margin:26px 8px 0;border-radius:99px;background:#0b3a41;box-shadow:inset 0 2px 0 #0004;overflow:hidden}
+.yk-bar i{display:block;height:100%;width:3%;border-radius:99px;background:linear-gradient(#ffe07a,#ffc93c 55%,#f0a91c);transition:width .25s ease}
+.yk-yuzde{margin:12px 0 0;color:#d8f3f0;font-size:16px}
+.yk-yuzde b{color:#fff}
+.yk-ipucu{min-height:46px;margin:18px auto 0;max-width:300px;color:#fff;font-size:15px;opacity:.85;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.yk-e,.yk-delik,.yk-dudak,.yk-goz i,.yk-goz i::after{animation:none}.yk-e{opacity:0}}
+@media (orientation:landscape) and (max-height:600px){.yk-in{zoom:.72}}
+</style>
+<script>
+(()=>{const t0=performance.now(),tr=(()=>{try{const d=localStorage.getItem('dil');if(d)return d=='tr'}catch(e){}return /^tr/i.test(navigator.language||'')})(),ip=tr?['Hedefteki eşyaları yut, süre bitmeden bölümü tamamla.','Küçükken küçük lokmalarla başla, büyüdükçe dev eşyalar sığar.','Tarif modunda malzemeleri sırayla yut.','Acı biberlerden uzak dur: süre götürür.','Altın yumurta seni hemen büyütür.']:['Swallow the target items before the clock runs out.','Start with small bites; bigger things fit as you grow.','In Recipe mode, swallow the ingredients in order.','Stay away from hot peppers: they cost you time.','A golden egg makes you grow at once.'];
+ const $y=id=>document.getElementById(id);$y('ykYaz').textContent=tr?'Yükleniyor…':'Loading…';let k=Math.random()*ip.length|0;const ipc=()=>{const e=$y('ykIp');if(!e)return;e.style.opacity=0;setTimeout(()=>{e.textContent=ip[k++%ip.length];e.style.opacity=.85},400)};ipc();const it=setInterval(ipc,3600);
+ let son=0;window.yukSay=f=>{f=Math.max(son,Math.min(1,f));son=f;$y('ykBar').style.width=Math.max(3,f*100)+'%';$y('ykN').textContent=Math.round(f*100)+'%'};
+ let kap=0;window.yukBitir=()=>{if(kap)return;kap=1;yukSay(1);const w=Math.max(0,900-(performance.now()-t0));setTimeout(()=>{const e=$y('yuk');e.classList.add('bitti');clearInterval(it);setTimeout(()=>e.remove(),650)},w+250)}})();
+</script>
 <canvas id="c" aria-label="Oyun alanı"></canvas>
 <div id="gece" hidden></div>
 <div id="hud" hidden>
@@ -150,7 +203,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let R3;try{R3=T&&new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true})}catch(e){}
 /* gerçekçi modeller: geometri modeller.json'da, dokular modeller/*.jpg */
 const RM={},bin=(b,A)=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new A(u.buffer)};
-async function models(){const say=f=>$('bPlay').textContent='Yükleniyor %'+Math.round(f*100);
+async function models(){const say=f=>{$('bPlay').textContent='Yükleniyor %'+Math.round(f*100);if(window.yukSay)yukSay(f)};
  const r=await fetch('modeller.json');if(!r.ok)throw 0;const rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;say(Math.min(.5,got/1977418*.5))}
  const j=JSON.parse(await new Blob(ch).text()),ks=Object.keys(j);let n=0;
  const get=(k,q)=>new Promise((ok,no)=>{const im=new Image(),z=setTimeout(()=>{im.src='';no()},20000);im.onload=()=>{clearTimeout(z);ok(im)};im.onerror=()=>{clearTimeout(z);no()};im.src='modeller/'+k+'.jpg'+(q?'?r='+q:'')}),one=async k=>{let im;for(let q=0;q<4&&!im;q++)try{im=await get(k,q)}catch(e){await new Promise(r=>setTimeout(r,400*(q+1)))}say(.5+ ++n/ks.length*.5);if(!im)return;
@@ -171,7 +224,7 @@ function drawn(){/* cam misket ve altın yumurta: burada üretilir */
  const g=new T.SphereGeometry(.4,26,20),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),k=1-y*.32;p.setXYZ(i,p.getX(i)*k*.92,y*1.22+.49,p.getZ(i)*k*.92)}g.computeVertexNormals();
  RM.altin={g,h:.98,c:new T.Color('#ffc21a').convertSRGBToLinear(),m:new T.MeshStandardMaterial({color:new T.Color('#ffbe2e').convertSRGBToLinear(),roughness:.2})}}
 const GL={nugget:0.7,karides:0.6,pretzel:0.4,sosisli:0.4,kizartma:0.55,taco:0.65,burger:0.5,tavuk:0.35,pizza:0.55,milkshake:0.2,pankek:0.4,salyangoz:0.45,kabuk:0.5,yildiz:0.65,japon:0.35,plajtop:0.3,kova:0.4,istakoz:0.4,kaplumba:0.5,kayik:0.7,yengec:0.5,buyukkabuk:0.45,ceviz:0.6,sogan:0.45,sarimsak:0.5,nar:0.4,cikolata:0.4,cupcake:0.5,cdonut:0.35,kek:0.6,seftali:0.6,kivi:0.85,lici:0.6,matruska:0.25,robot:0.4,ucak:0.45,dinozor:0.5,vezir:0.25,voleybol:0.55,golf:0.3,amerikan:0.6,kaykay:0.45,kupa:.28,bowling:.12,dambil:.42,topac:.4,kup:.35,lego:.28,zar:.25,araba:.45,eldiven:.35,tenis:.95,ayicik:.95,basket:.7,lobut:.25,karinca:.35,fare:.6,domates:.3,elma:.35,kiraz:.25,cay:.25,recel:.35,caydanlik:.25,donut:.35,cilek:.35,patlican:.3,biber:.3,ordek:.35,uzum:.4,yumurta:.35,dondurma:.4,karpuz:.42};
-if(!R3)$('err').hidden=false;else models().catch(()=>{}).then(()=>{try{drawn();shine()}catch(e){}main()});
+if(!R3){$('err').hidden=false;if(window.yukBitir)yukBitir()}else models().catch(()=>{}).then(()=>{try{drawn();shine()}catch(e){}main()});
 function main(){
 /* ---------- modeller ---------- */
 const col=h=>new T.Color(h).convertSRGBToLinear();
@@ -693,7 +746,7 @@ function lose(){mode='over';store();tone(300,.6,'triangle',.16,90);$('loseT').te
 const acik=i=>i<=save.open||i<EN&&i%WN==0||!!save.st[i-1]||!!save.st[i],dvm=()=>save.son>=0&&acik(save.son)?save.son:save.open;
 function grid(){const e=tab==WR.length,a=tab*WN,n=e?Math.max(12,Math.ceil((Math.max(save.open,save.st.length)+1-a)/6)*6):WN;const ys=save.st.slice(a,e?undefined:a+WN).reduce((p,q)=>p+(q||0),0);$('tabs').innerHTML=`<button data-d="-1" aria-label="Önceki dünya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#0b3a41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div aria-live="polite"><b>${e?'Sonsuz':WR[tab].ad}</b><small>${e?'Hiç bitmeyen bölümler':`Dünya ${tab+1} / ${WR.length} · ${ys} / ${WN*3} ${star(1)}`}</small></div><button data-d="1" aria-label="Sonraki dünya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#0b3a41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
  $('lv').innerHTML=[...Array(n)].map((_,q)=>{const i=a+q;return`<button data-i="${i}" class="${i==dvm()?'cur':''}${hard(i)?' zor':rival(i)?' rak':''}" ${acik(i)?'':'disabled'} aria-label="${hard(i)?'Zor bölüm':rival(i)?'Rakip bölümü':'Bölüm'} ${i+1}">${i+1}<small>${save.st[i]?star(1).repeat(save.st[i]):''}</small></button>`}).join('')}
-function menu(){mode='menu';tab=Math.min(WR.length,dvm()/WN|0);grid();$('bPlay').textContent=dvm()?'Bölüm '+(dvm()+1)+' ile devam et':'Oyna';const d=save.day==today();$('bDay').textContent=d?'Günün bölümü bitti':'Günün bölümü';$('bDay').classList.toggle('done',d);{const q=gunluk();$('bGor').textContent='Görevler '+gBit(q)+' / 3';$('bAlb').textContent='Koleksiyon '+bulunan();$('bGor').classList.toggle('done',gBit(q)==3)}
+function menu(){if(window.yukBitir)setTimeout(yukBitir,60);mode='menu';tab=Math.min(WR.length,dvm()/WN|0);grid();$('bPlay').textContent=dvm()?'Bölüm '+(dvm()+1)+' ile devam et':'Oyna';const d=save.day==today();$('bDay').textContent=d?'Günün bölümü bitti':'Günün bölümü';$('bDay').classList.toggle('done',d);{const q=gunluk();$('bGor').textContent='Görevler '+gBit(q)+' / 3';$('bAlb').textContent='Koleksiyon '+bulunan();$('bGor').classList.toggle('done',gBit(q)==3)}
  $('bSkin').innerHTML=`<img src="${skI[save.sk]}" alt="">Karakterler`;$('tip').style.opacity=0;build(dvm(),1);show('menu')}
 function tarifler(){$('tarL').innerHTML=[...Array(TFN)].map((_,j)=>{const[a,l]=TF[j%TF.length],ok=j==0||save.tf[j-1];return`<button data-j="${j}" ${ok?'':'disabled'}><b>${a}${j<TF.length?'':' (usta)'}</b><small>${save.tf[j]?star(1).repeat(save.tf[j]):ok?'Oyna':'Kilitli'}</small><span>${l.map(t=>`<img src="${ico[t]}" alt="${K[t].ad}">`).join('<i>›</i>')}</span></button>`}).join('');show('tar')}
 function skins(){const t=total();$('skT').textContent=t+' yıldızın var. Her karakterin ayrı bir gücü var.';$('skL').innerHTML=SK.map((q,i)=>`<button data-s="${i}" ${q[1]>t?'disabled':''} aria-pressed="${i==save.sk}"><img src="${skI[i]}" alt="">${q[0]}<em>${GUC[i][0]}</em><small>${q[1]>t?star(1)+q[1]:i==save.sk?'Seçili':'Seç'}</small></button>`).join('');show('skins')}
