@@ -3,7 +3,7 @@ import WebKit
 import AVFoundation
 import UniformTypeIdentifiers
 
-/// Hungry Hole: oyunun web dosyaları uygulamanın içinde (web klasörü) durur ve
+/// Recipe Hole: oyunun web dosyaları uygulamanın içinde (web klasörü) durur ve
 /// "obur://oyun/" adresinden sunulur; internet bağlantısı gerekmez.
 @main
 struct OburDelikApp: App {

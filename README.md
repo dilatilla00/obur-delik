@@ -1,4 +1,4 @@
-# Hungry Hole
+# Recipe Hole
 
 Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, büyü. Her bölüm 1 dakika.
 
@@ -23,7 +23,7 @@ Sonra tarayıcıda http://localhost:8000 adresini aç.
 `ios/OburDelik.xcodeproj` oyunu internetsiz çalışan bir iPhone uygulamasına sarar. Derlerken bir üst klasördeki oyun dosyaları uygulamanın içine kopyalanır.
 
 1. Projeyi Xcode'da aç.
-2. Signing & Capabilities bölümünde kendi geliştirici hesabını (Team) seç; gerekirse paket kimliğini (`com.dilatilla.hungryhole`) değiştir.
+2. Signing & Capabilities bölümünde kendi geliştirici hesabını (Team) seç; gerekirse paket kimliğini (`com.dilatilla.recipehole`) değiştir.
 3. Simülatörde ya da telefonunda çalıştır; App Store için Product > Archive.
 
 Gizlilik politikası: https://dilatilla00.github.io/hungry-hole/gizlilik.html
