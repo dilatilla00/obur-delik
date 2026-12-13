@@ -1,6 +1,6 @@
 # Obur Delik
 
-Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, büyü, süre bitmeden bölümü bitir.
+Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, büyü. Her bölüm 1 dakika.
 
 **Oyna:** https://dilatilla00.github.io/obur-delik/
 
