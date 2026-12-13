@@ -2,7 +2,7 @@
 
 Tarayıcıda oynanan 3D delik oyunu. Deliği sürükle, istenen eşyaları yut, büyü. Her bölüm 1 dakika.
 
-**Oyna:** https://dilatilla00.github.io/obur-delik/
+**Oyna:** https://dilatilla00.github.io/hungry-hole/
 
 - 16 dünya, 192 bölüm, ardından sonsuz bölümler ve her gün yeni bir günlük bölüm
 - 10 boya kadar büyüyen delik, rakip delikler, güçlendirmeler, hediye kutuları, çılgın mod
@@ -26,7 +26,7 @@ Sonra tarayıcıda http://localhost:8000 adresini aç.
 2. Signing & Capabilities bölümünde kendi geliştirici hesabını (Team) seç; gerekirse paket kimliğini (`com.dilatilla.hungryhole`) değiştir.
 3. Simülatörde ya da telefonunda çalıştır; App Store için Product > Archive.
 
-Gizlilik politikası: https://dilatilla00.github.io/obur-delik/gizlilik.html
+Gizlilik politikası: https://dilatilla00.github.io/hungry-hole/gizlilik.html
 
 ## Kaynaklar
 
