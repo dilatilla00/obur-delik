@@ -1,0 +1,106 @@
+import SwiftUI
+import WebKit
+import AVFoundation
+import UniformTypeIdentifiers
+
+/// Obur Delik: oyunun web dosyaları uygulamanın içinde (web klasörü) durur ve
+/// "obur://oyun/" adresinden sunulur; internet bağlantısı gerekmez.
+@main
+struct OburDelikApp: App {
+    init() {
+        // Oyunun sesleri sessiz moda uysun, başka uygulamanın müziğini kesmesin.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            OyunGorunumu()
+                .ignoresSafeArea()
+                .statusBarHidden(true)
+                .persistentSystemOverlays(.hidden)
+                .background(Color(red: 10 / 255, green: 95 / 255, blue: 104 / 255))
+        }
+    }
+}
+
+struct OyunGorunumu: UIViewRepresentable {
+    static let sema = "obur"
+
+    func makeCoordinator() -> Yonetici { Yonetici() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let ayar = WKWebViewConfiguration()
+        ayar.setURLSchemeHandler(context.coordinator.dosyalar, forURLScheme: Self.sema)
+        ayar.allowsInlineMediaPlayback = true
+        ayar.mediaTypesRequiringUserActionForPlayback = []
+        ayar.websiteDataStore = .default()
+
+        let web = WKWebView(frame: .zero, configuration: ayar)
+        web.navigationDelegate = context.coordinator
+        web.uiDelegate = context.coordinator
+        web.isOpaque = false
+        web.backgroundColor = UIColor(red: 10 / 255, green: 95 / 255, blue: 104 / 255, alpha: 1)
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.bounces = false
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.allowsLinkPreview = false
+        #if DEBUG
+        web.isInspectable = true
+        #endif
+        web.load(URLRequest(url: URL(string: "\(Self.sema)://oyun/index.html")!))
+        return web
+    }
+
+    func updateUIView(_ web: WKWebView, context: Context) {}
+
+    final class Yonetici: NSObject, WKNavigationDelegate, WKUIDelegate {
+        let dosyalar = DosyaSunucu()
+
+        /// Oyunun dışına giden bağlantılar (model yapımcıları, gizlilik) Safari'de açılır.
+        func webView(_ web: WKWebView, decidePolicyFor eylem: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if let url = eylem.request.url, url.scheme == "http" || url.scheme == "https" {
+                UIApplication.shared.open(url)
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
+
+        /// target="_blank" bağlantılar için yeni pencere açılmaz, Safari kullanılır.
+        func webView(_ web: WKWebView, createWebViewWith ayar: WKWebViewConfiguration,
+                     for eylem: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = eylem.request.url { UIApplication.shared.open(url) }
+            return nil
+        }
+
+        /// Web içeriği bellek yüzünden kapanırsa oyunu yeniden yükle.
+        func webViewWebContentProcessDidTerminate(_ web: WKWebView) {
+            web.reload()
+        }
+    }
+}
+
+/// Uygulama paketindeki web klasörünü obur:// adresinden sunar.
+final class DosyaSunucu: NSObject, WKURLSchemeHandler {
+    private let kok = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true).standardizedFileURL
+
+    func webView(_ web: WKWebView, start gorev: WKURLSchemeTask) {
+        guard let url = gorev.request.url else { return }
+        var yol = url.path
+        if yol.isEmpty || yol == "/" { yol = "/index.html" }
+        let dosya = kok.appendingPathComponent(String(yol.dropFirst())).standardizedFileURL
+        guard dosya.path.hasPrefix(kok.path + "/"), let veri = try? Data(contentsOf: dosya) else {
+            gorev.didReceive(HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)
+            gorev.didFinish()
+            return
+        }
+        let tur = UTType(filenameExtension: dosya.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+        let basliklar = ["Content-Type": tur, "Content-Length": String(veri.count), "Cache-Control": "no-cache"]
+        gorev.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: basliklar)!)
+        gorev.didReceive(veri)
+        gorev.didFinish()
+    }
+
+    func webView(_ web: WKWebView, stop gorev: WKURLSchemeTask) {}
+}
