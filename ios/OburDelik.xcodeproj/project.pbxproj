@@ -6,6 +6,9 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		0B0000000000000000000013 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 0B0000000000000000000012 /* GoogleMobileAds */; };
+/* End PBXBuildFile section */
 /* Begin PBXFileReference section */
 		0B0000000000000000000001 /* Recipe Hole.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Recipe Hole.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -15,7 +18,7 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		0B0000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		0B0000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (0B0000000000000000000013 /* GoogleMobileAds in Frameworks */); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -37,6 +40,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (0B0000000000000000000002 /* OburDelik */);
 			name = OburDelik;
+			packageProductDependencies = (0B0000000000000000000012 /* GoogleMobileAds */);
 			productName = OburDelik;
 			productReference = 0B0000000000000000000001 /* Recipe Hole.app */;
 			productType = "com.apple.product-type.application";
@@ -53,6 +57,7 @@
 			knownRegions = (tr, en, Base);
 			mainGroup = 0B0000000000000000000004;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (0B0000000000000000000011 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0B0000000000000000000005 /* Products */;
 			projectDirPath = "";
@@ -177,6 +182,20 @@
 		0B000000000000000000000A /* Build configuration list for PBXNativeTarget "OburDelik" */ = {isa = XCConfigurationList; buildConfigurations = (0B000000000000000000000F /* Debug */, 0B0000000000000000000010 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		0B000000000000000000000C /* Build configuration list for PBXProject "OburDelik" */ = {isa = XCConfigurationList; buildConfigurations = (0B000000000000000000000D /* Debug */, 0B000000000000000000000E /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		0B0000000000000000000011 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {kind = upToNextMajorVersion; minimumVersion = 13.0.0; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+/* Begin XCSwiftPackageProductDependency section */
+		0B0000000000000000000012 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0B0000000000000000000011 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0B000000000000000000000B /* Project object */;
 }

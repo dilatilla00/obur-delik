@@ -65,10 +65,10 @@ struct OyunGorunumu: UIViewRepresentable {
         /// Oyun süre bitince ek süre için reklam ister; sonuç oyuna reklamSonuc(true/false) ile döner.
         func userContentController(_ denetleyici: WKUserContentController, didReceive mesaj: WKScriptMessage) {
             guard mesaj.name == "reklam" else { return }
-            Reklam.goster { izlendi in
-                DispatchQueue.main.async {
-                    self.web?.evaluateJavaScript("reklamSonuc(\(izlendi))")
-                }
+            web?.setAllMediaPlaybackSuspended(true)
+            Reklam.shared.goster { [weak self] izlendi in
+                self?.web?.setAllMediaPlaybackSuspended(false)
+                self?.web?.evaluateJavaScript("reklamSonuc(\(izlendi))")
             }
         }
 
@@ -88,6 +88,11 @@ struct OyunGorunumu: UIViewRepresentable {
                      for eylem: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
             if let url = eylem.request.url { UIApplication.shared.open(url) }
             return nil
+        }
+
+        /// Oyun açıldıktan sonra reklam izni sorulur ve ilk reklam hazırlanır.
+        func webView(_ web: WKWebView, didFinish gezinme: WKNavigation!) {
+            if Reklam.etkin { Reklam.shared.hazirla() }
         }
 
         /// Web içeriği bellek yüzünden kapanırsa oyunu yeniden yükle.
@@ -121,13 +126,3 @@ final class DosyaSunucu: NSObject, WKURLSchemeHandler {
     func webView(_ web: WKWebView, stop gorev: WKURLSchemeTask) {}
 }
 
-/// Ödüllü reklam. Reklam ağı (ör. Google AdMob) eklenince `etkin` true yapılır ve
-/// `goster` gerçek reklamı oynatıp sonuna kadar izlendiyse true döndürür.
-/// Kapalıyken oyun ek süreyi reklamsız verir.
-enum Reklam {
-    static let etkin = false
-
-    static func goster(_ bitti: @escaping (Bool) -> Void) {
-        bitti(false)
-    }
-}
