@@ -37,6 +37,7 @@ struct OyunGorunumu: UIViewRepresentable {
         // Ödüllü reklam açıksa oyun "Reklam izle: +20 saniye" düğmesini gösterir.
         if Reklam.etkin {
             ayar.userContentController.add(context.coordinator, name: "reklam")
+            ayar.userContentController.add(context.coordinator, name: "gecis")
         }
 
         let web = WKWebView(frame: .zero, configuration: ayar)
@@ -64,6 +65,14 @@ struct OyunGorunumu: UIViewRepresentable {
 
         /// Oyun süre bitince ek süre için reklam ister; sonuç oyuna reklamSonuc(true/false) ile döner.
         func userContentController(_ denetleyici: WKUserContentController, didReceive mesaj: WKScriptMessage) {
+            if mesaj.name == "gecis" {
+                web?.setAllMediaPlaybackSuspended(true)
+                Reklam.shared.gecisGoster { [weak self] in
+                    self?.web?.setAllMediaPlaybackSuspended(false)
+                    self?.web?.evaluateJavaScript("gecisSonuc()")
+                }
+                return
+            }
             guard mesaj.name == "reklam" else { return }
             web?.setAllMediaPlaybackSuspended(true)
             Reklam.shared.goster { [weak self] izlendi in

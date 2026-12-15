@@ -14,7 +14,19 @@ final class Reklam: NSObject, FullScreenContentDelegate {
     static let etkin = true
     static let shared = Reklam()
 
+    // Gerçek kimlikler yalnızca App Store derlemesinde (MAGAZA bayrağı) kullanılır;
+    // telefona test için kurulan derlemeler Google test reklamı gösterir.
+    #if MAGAZA
+    private let odulluReklam = "ca-app-pub-5651968244627563/9066317590"
+    private let gecisReklam = "ca-app-pub-5651968244627563/1183958145"
+    #else
     private let odulluReklam = "ca-app-pub-3940256099942544/1712485313" // TEST
+    private let gecisReklam = "ca-app-pub-3940256099942544/4411468910" // TEST
+    #endif
+
+    private var gecis: InterstitialAd?
+    private var gecisYukleniyor = false
+    private var gecisBitti: (() -> Void)?
 
     private var reklam: RewardedAd?
     private var yukleniyor = false
@@ -46,8 +58,31 @@ final class Reklam: NSObject, FullScreenContentDelegate {
     private func baslat() {
         guard ConsentInformation.shared.canRequestAds else { return }
         MobileAds.shared.start { _ in
-            Task { @MainActor in self.yukle() }
+            Task { @MainActor in self.yukle(); self.gecisYukle() }
         }
+    }
+
+    private func gecisYukle() {
+        guard gecis == nil, !gecisYukleniyor, ConsentInformation.shared.canRequestAds else { return }
+        gecisYukleniyor = true
+        InterstitialAd.load(with: gecisReklam, request: Request()) { yeni, _ in
+            Task { @MainActor in
+                self.gecisYukleniyor = false
+                self.gecis = yeni
+                self.gecis?.fullScreenContentDelegate = self
+            }
+        }
+    }
+
+    /// Bölüm sonu geçiş reklamı; hazır değilse hemen devam eder.
+    func gecisGoster(_ devam: @escaping () -> Void) {
+        guard let gecis, let ekran = Self.ustEkran() else {
+            devam()
+            if basladi { gecisYukle() }
+            return
+        }
+        gecisBitti = devam
+        gecis.present(from: ekran)
     }
 
     private func yukle() {
@@ -77,11 +112,21 @@ final class Reklam: NSObject, FullScreenContentDelegate {
     }
 
     nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        Task { @MainActor in self.kapandi(self.odulKazanildi) }
+        let gecisMi = ad is InterstitialAd
+        Task { @MainActor in gecisMi ? self.gecisKapandi() : self.kapandi(self.odulKazanildi) }
     }
 
     nonisolated func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        Task { @MainActor in self.kapandi(false) }
+        let gecisMi = ad is InterstitialAd
+        Task { @MainActor in gecisMi ? self.gecisKapandi() : self.kapandi(false) }
+    }
+
+    private func gecisKapandi() {
+        gecis = nil
+        let f = gecisBitti
+        gecisBitti = nil
+        f?()
+        gecisYukle()
     }
 
     private func kapandi(_ izlendi: Bool) {

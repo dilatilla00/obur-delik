@@ -9,7 +9,7 @@
 	</dict>
 	<!-- AdMob uygulama kimliği: şu an Google'ın TEST kimliği; mağazadan önce kendi kimliğinle değiştir -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-5651968244627563~3267196002</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Ek süre için izlediğin reklamların sana daha uygun olması için kullanılır.</string>
 	<key>SKAdNetworkItems</key>
