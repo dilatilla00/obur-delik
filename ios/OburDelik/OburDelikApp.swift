@@ -2,6 +2,7 @@ import SwiftUI
 import WebKit
 import AVFoundation
 import UniformTypeIdentifiers
+import StoreKit
 
 /// Recipe Hole: oyunun web dosyaları uygulamanın içinde (web klasörü) durur ve
 /// "obur://oyun/" adresinden sunulur; internet bağlantısı gerekmez.
@@ -35,6 +36,8 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.websiteDataStore = .default()
         // Ödüllü reklam açıksa oyun "Reklam izle: +20 saniye" düğmesini gösterir.
+        // 5. galibiyetten sonra oyun bir kez "bizi değerlendir" penceresini ister.
+        ayar.userContentController.add(context.coordinator, name: "degerlendir")
         if Reklam.etkin {
             ayar.userContentController.add(context.coordinator, name: "reklam")
             ayar.userContentController.add(context.coordinator, name: "gecis")
@@ -65,6 +68,11 @@ struct OyunGorunumu: UIViewRepresentable {
 
         /// Oyun süre bitince ek süre için reklam ister; sonuç oyuna reklamSonuc(true/false) ile döner.
         func userContentController(_ denetleyici: WKUserContentController, didReceive mesaj: WKScriptMessage) {
+            if mesaj.name == "degerlendir" {
+                // Apple pencereyi yılda en çok 3 kez gösterir; ne zaman çıkacağına iOS karar verir.
+                if let sahne = web?.window?.windowScene { AppStore.requestReview(in: sahne) }
+                return
+            }
             if mesaj.name == "gecis" {
                 web?.setAllMediaPlaybackSuspended(true)
                 Reklam.shared.gecisGoster { [weak self] in
