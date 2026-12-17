@@ -141,3 +141,25 @@ Sağ üstteki dil menüsünden **English (U.S.)** ekle.
 1. Oyunda değişikliği yap.
 2. `MARKETING_VERSION` (örn. 1.1) ve `CURRENT_PROJECT_VERSION`'ı (derleme numarası) artır.
 3. Yukarıdaki arşiv komutuyla derle ve yükle.
+
+## 1.1 — What's New (Yenilikler)
+
+**Türkçe**
+```
+• Her dünya artık kendi temasında: Manav'da meyveler, Tatlıcı'da pastalar, Oyuncakçı'da arabalar ve ördekler…
+• Yeni titreşim efektleri: yuttuğun her şeyi hisset! (Mola menüsünden kapatılabilir.)
+• Canların dolunca ve günün bölümü hazır olunca bildirim al.
+• Bölüm süreleri yeniden dengelendi.
+• Küçük hata düzeltmeleri.
+```
+
+**English**
+```
+• Every world now has its own theme: fruit at the grocer, cakes at the sweet shop, cars and ducks at the toy shop…
+• New haptics: feel everything you swallow! (Can be turned off in the pause menu.)
+• Get a notification when your lives are full and when the daily level is ready.
+• Level timers have been rebalanced.
+• Minor bug fixes.
+```
+
+Ekran görüntüleri: `store/screenshots-6.9/{tr,en}` (6.9" Display) ve `store/screenshots-6.3/{tr,en}` (6.3" Display), dosya adlarındaki sırayla.
