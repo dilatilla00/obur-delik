@@ -593,7 +593,7 @@ function dolgu(gs,put,rd,kk){const C=3,hc=new Map(),big=[],ek=p=>{if(p.R>1.9)big
    const kat=tw=='kule'?kk(t):k.k>1&&rd()<.4?2+(rd()*Math.min(2,k.k-1)|0):1,g={t,q:cols*kat,cols,ring,sp,side:1,rr,R,x,z,kat};gs.push(g);ek(g);top+=g.q}};
  koy(sec(.8,2,8),A*.12);koy(sec(.5,.8,12),A*1.5);koy(sec(0,.5,14),A*12)}
 function build(i,demo){
- const lv=level(i),rd=rng(i*977+11);{const f=XPF(i);for(let q=0;q<XB.length;q++)XP[q]=Math.round(XB[q]*f)}cur=i;tw=twist(i)||'';wa=rd()*TAU;const kk=t=>tw=='kule'&&!K[t].R&&!BAD[t]&&!OZ[t]?Math.max(K[t].k,K[t].v<8?4:2):K[t].k;$('gece').hidden=tw!='gece'||!!demo;goal={...lv.g};left={...lv.g};adim=lv.adim||null;ai=0;time=full=lv.t;xp=sz=0;r=RAD[0];mT=bT=fT=used=combo=chain=0;items=[];act=[];yakin=[];yt=0;
+ const lv=level(i),rd=rng(i*977+11);{const f=XPF(i);for(let q=0;q<XB.length;q++)XP[q]=Math.round(XB[q]*f)}cur=i;tw=twist(i)||'';wa=rd()*TAU;const kk=t=>tw=='kule'&&!K[t].R&&!BAD[t]&&!OZ[t]?Math.max(K[t].k,K[t].v<8?4:2):K[t].k;$('gece').hidden=tw!='gece'||!!demo;goal={...lv.g};left={...lv.g};adim=lv.adim||null;ai=0;time=full=lv.t+30;xp=sz=0;r=RAD[0];mT=bT=fT=used=combo=chain=0;items=[];act=[];yakin=[];yt=0;
  Object.assign(hole,{x:0,z:0,vx:0,vz:0});dir.x=dir.z=0;
  for(const k in inst){sc.remove(inst[k]);inst[k].dispose()}inst={};
  const grup=l=>{const gs=[];for(const t in l){let n=l[t];while(n>0){const q=Math.min(n,goal[t]&&!K[t].dev?(goal[t]>=150?20:goal[t]>=60?10:5):K[t].g);n-=q;const cols=Math.ceil(q/kk(t)),ring=cols>=6&&rd()<.4,sp=K[t].r*2.12;
