@@ -163,3 +163,19 @@ Sağ üstteki dil menüsünden **English (U.S.)** ekle.
 ```
 
 Ekran görüntüleri: `store/screenshots-6.9/{tr,en}` (6.9" Display) ve `store/screenshots-6.3/{tr,en}` (6.3" Display), dosya adlarındaki sırayla.
+
+## 1.2 — What's New (Yenilikler)
+
+**Türkçe**
+```
+• Bütün bölümlerde 30 saniye daha fazla süre!
+• Dünyalar artık tamamen temalı: Deniz'de kabuklar ve deniz yıldızları, Oyuncakçı'da arabalar ve ördekler… Alakasız eşya yok.
+• Küçük iyileştirmeler.
+```
+
+**English**
+```
+• 30 more seconds on every level!
+• Worlds are now fully themed: shells and starfish at the seaside, cars and ducks at the toy shop… no more out-of-place items.
+• Minor improvements.
+```
