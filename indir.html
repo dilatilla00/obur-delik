@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recipe Hole · Ücretsiz delik oyunu</title>
+<meta name="description" content="İsteneni yut, büyü, süreyi yen! 275 bölüm, 16 temalı dünya. iPhone için ücretsiz.">
+<meta property="og:title" content="Recipe Hole – Hepsini yutabilir misin?">
+<meta property="og:description" content="İsteneni yut, büyü, süreyi yen! 275 bölüm, 16 temalı dünya. iPhone için ücretsiz.">
+<meta property="og:image" content="https://dilatilla00.github.io/recipe-hole/tanitim/tr-1-oyun.jpg">
+<meta name="apple-itunes-app" content="app-id=6847805441">
+<link rel="icon" href="ikon-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 -apple-system,system-ui,sans-serif;color:#fff;background:#1d1b3a;text-align:center;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 40px}
+.ikon{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 24px #0006}
+h1{font-size:34px;margin:14px 0 2px;letter-spacing:-.5px}
+.alt{margin:0 0 6px;color:#ffd35a;font-weight:800;font-size:20px}
+.k{margin:0 0 22px;color:#c9c6ea}
+.btn{display:block;margin:0 auto;max-width:360px;padding:17px 22px;border-radius:16px;background:#ffcf3f;color:#1d1b3a;font-weight:900;font-size:21px;text-decoration:none;box-shadow:0 6px 0 #c99400,0 10px 24px #0005}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c99400}
+.not{margin:10px 0 0;font-size:14px;color:#a8a5cf}
+.serit{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px;padding:0 20px 6px}
+.serit img{flex:0 0 64%;max-width:260px;border-radius:18px;scroll-snap-align:center;box-shadow:0 8px 22px #0007}
+ul{list-style:none;padding:0;margin:8px 0 28px;text-align:left;display:inline-block}
+li{margin:9px 0;font-size:17px}
+footer{margin-top:28px;font-size:13px;color:#8e8bb8}
+footer a{color:#c9c6ea}
+</style></head>
+<body>
+<main>
+  <img class="ikon" src="ikon-512.png" alt="Recipe Hole">
+  <h1>Recipe Hole</h1>
+  <p class="alt" data-en="Can you eat it all?">Hepsini yutabilir misin?</p>
+  <p class="k" data-en="Swallow what's asked, grow, beat the clock.">İsteneni yut, büyü, süreyi yen.</p>
+  <a class="btn" id="indir" href="https://apps.apple.com/app/id6847805441" data-en="Download free on the App Store">App Store'dan ücretsiz indir</a>
+  <p class="not" data-en="For iPhone · iOS 17 or later">iPhone için · iOS 17 ve üstü</p>
+
+  <div class="serit">
+    <img src="tanitim/tr-1-oyun.jpg" data-en-src="tanitim/en-1-oyun.jpg" alt="">
+    <img src="tanitim/tr-3-oyuncak.jpg" data-en-src="tanitim/en-3-oyuncak.jpg" alt="" loading="lazy">
+    <img src="tanitim/tr-2-tatli.jpg" data-en-src="tanitim/en-2-tatli.jpg" alt="" loading="lazy">
+    <img src="tanitim/tr-5-tarif.jpg" data-en-src="tanitim/en-5-tarif.jpg" alt="" loading="lazy">
+  </div>
+
+  <ul>
+    <li data-en="🕳️ 275 levels in 16 themed worlds">🕳️ 16 temalı dünyada 275 bölüm</li>
+    <li data-en="🍳 Breakfast, desserts, seaside, toy shop and more">🍳 Kahvaltı, tatlılar, deniz, oyuncakçı ve daha fazlası</li>
+    <li data-en="📅 A new daily level every day">📅 Her gün yeni bir günün bölümü</li>
+    <li data-en="👀 Cute characters to unlock">👀 Açılacak sevimli karakterler</li>
+    <li data-en="🆓 Completely free">🆓 Tamamen ücretsiz</li>
+  </ul>
+
+  <a class="btn" href="https://apps.apple.com/app/id6847805441" data-en="Download free">Ücretsiz indir</a>
+
+  <footer>
+    <a href="gizlilik.html" data-en="Privacy">Gizlilik</a> · <a href="destek.html" data-en="Support">Destek</a>
+  </footer>
+</main>
+<script>
+if(!/^tr/i.test(navigator.language||'')){
+  document.documentElement.lang='en';
+  document.title='Recipe Hole · Free hole game';
+  document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);
+  document.querySelectorAll('[data-en-src]').forEach(e=>e.src=e.dataset.enSrc);
+}
+</script>
+</body></html>
